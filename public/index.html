@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Chart Generator - Powered by Claude</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 AI Chart Generator</h1>
+            <p>Upload your spreadsheet and let Claude create beautiful charts</p>
+        </header>
+
+        <div class="upload-section" id="uploadSection">
+            <div class="upload-box" id="uploadBox">
+                <div class="upload-icon">📁</div>
+                <h2>Upload Your Spreadsheet</h2>
+                <p>Support for CSV and Excel files (up to 10MB)</p>
+                <input type="file" id="fileInput" accept=".csv,.xlsx,.xls" hidden>
+                <button class="btn btn-primary" onclick="document.getElementById('fileInput').click()">
+                    Choose File
+                </button>
+            </div>
+        </div>
+
+        <div class="data-preview" id="dataPreview" style="display: none;">
+            <h3>Data Preview</h3>
+            <div class="preview-info">
+                <span id="rowCount"></span>
+                <span id="columnCount"></span>
+            </div>
+            <div class="table-container">
+                <table id="previewTable"></table>
+            </div>
+        </div>
+
+        <div class="chat-section" id="chatSection" style="display: none;">
+            <div class="chat-container">
+                <div class="chat-messages" id="chatMessages"></div>
+                <div class="chat-input-container">
+                    <textarea
+                        id="promptInput"
+                        placeholder="Ask Claude to create charts... (e.g., 'Show me sales by region' or 'Create a trend chart for revenue over time')"
+                        rows="3"
+                    ></textarea>
+                    <button class="btn btn-primary" id="sendBtn" onclick="sendPrompt()">
+                        Generate Charts
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="charts-section" id="chartsSection"></div>
+    </div>
+
+    <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+        <div class="spinner"></div>
+        <p>Processing...</p>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

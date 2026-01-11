@@ -1,0 +1,25 @@
+Region,Product,Sales,Units,Month
+North,Widget A,15000,120,January
+North,Widget B,12000,95,January
+South,Widget A,18000,145,January
+South,Widget B,14000,110,January
+East,Widget A,16000,130,January
+East,Widget B,11000,88,January
+West,Widget A,19000,155,January
+West,Widget B,13000,105,January
+North,Widget A,16500,132,February
+North,Widget B,13200,106,February
+South,Widget A,19800,160,February
+South,Widget B,15400,125,February
+East,Widget A,17600,142,February
+East,Widget B,12100,97,February
+West,Widget A,20900,168,February
+West,Widget B,14300,115,February
+North,Widget A,18000,145,March
+North,Widget B,14400,116,March
+South,Widget A,21600,175,March
+South,Widget B,16800,136,March
+East,Widget A,19200,155,March
+East,Widget B,13200,106,March
+West,Widget A,22800,184,March
+West,Widget B,15600,126,March
