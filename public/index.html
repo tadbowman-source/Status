@@ -3,63 +3,261 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Chart Generator - Powered by Claude</title>
+    <title>Rearview Pottery - Handcrafted Ceramic Art</title>
     <link rel="stylesheet" href="style.css">
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-    <div class="container">
-        <header>
-            <h1>📊 AI Chart Generator</h1>
-            <p>Upload your spreadsheet and let Claude create beautiful charts</p>
-        </header>
+    <!-- Header & Navigation -->
+    <header class="header" id="header">
+        <nav class="nav-container">
+            <a href="#" class="logo-link">
+                <img src="logo.svg" alt="Rearview Pottery" class="logo">
+            </a>
 
-        <div class="upload-section" id="uploadSection">
-            <div class="upload-box" id="uploadBox">
-                <div class="upload-icon">📁</div>
-                <h2>Upload Your Spreadsheet</h2>
-                <p>Support for CSV and Excel files (up to 10MB)</p>
-                <input type="file" id="fileInput" accept=".csv,.xlsx,.xls" hidden>
-                <button class="btn btn-primary" onclick="document.getElementById('fileInput').click()">
-                    Choose File
-                </button>
-            </div>
-        </div>
-
-        <div class="data-preview" id="dataPreview" style="display: none;">
-            <h3>Data Preview</h3>
-            <div class="preview-info">
-                <span id="rowCount"></span>
-                <span id="columnCount"></span>
-            </div>
-            <div class="table-container">
-                <table id="previewTable"></table>
-            </div>
-        </div>
-
-        <div class="chat-section" id="chatSection" style="display: none;">
-            <div class="chat-container">
-                <div class="chat-messages" id="chatMessages"></div>
-                <div class="chat-input-container">
-                    <textarea
-                        id="promptInput"
-                        placeholder="Ask Claude to create charts... (e.g., 'Show me sales by region' or 'Create a trend chart for revenue over time')"
-                        rows="3"
-                    ></textarea>
-                    <button class="btn btn-primary" id="sendBtn" onclick="sendPrompt()">
-                        Generate Charts
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#" class="nav-link active">Home</a></li>
+                <li><a href="#shop" class="nav-link">Shop</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#custom-order" class="nav-link">Custom Orders</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+                <li>
+                    <button class="cart-icon" id="cartToggle">
+                        🛒
+                        <span class="cart-count" id="cartCount">0</span>
                     </button>
+                </li>
+            </ul>
+
+            <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content fade-in">
+            <h1>Handcrafted Ceramic Art</h1>
+            <p class="hero-subtitle">Discover unique, handmade pottery pieces that blend rustic charm with modern artistry</p>
+            <div class="hero-cta">
+                <a href="#shop" class="btn btn-primary">Shop Collection</a>
+                <a href="#custom-order" class="btn btn-secondary">Custom Orders</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Collection -->
+    <section class="section" id="shop">
+        <div class="section-header">
+            <h2 class="section-title">Shop Collection</h2>
+            <p class="section-subtitle">Each piece is carefully crafted by hand, making every item truly one-of-a-kind</p>
+        </div>
+
+        <!-- Shop Controls -->
+        <div class="shop-controls">
+            <div class="search-bar">
+                <span class="search-icon">🔍</span>
+                <input
+                    type="text"
+                    id="searchInput"
+                    class="search-input"
+                    placeholder="Search pottery..."
+                >
+            </div>
+
+            <div class="filter-group">
+                <select id="categoryFilter" class="filter-select">
+                    <option value="all">All Categories</option>
+                    <option value="mugs">Mugs</option>
+                    <option value="bowls">Bowls</option>
+                    <option value="vases">Vases</option>
+                    <option value="plates">Plates</option>
+                    <option value="decorative">Decorative</option>
+                </select>
+
+                <select id="sortFilter" class="filter-select">
+                    <option value="featured">Featured</option>
+                    <option value="price-low">Price: Low to High</option>
+                    <option value="price-high">Price: High to Low</option>
+                    <option value="newest">Newest</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Product Grid -->
+        <div class="product-grid" id="productGrid">
+            <!-- Products will be dynamically inserted here -->
+        </div>
+    </section>
+
+    <!-- Instagram Feed -->
+    <section class="section instagram-feed" id="instagram">
+        <div class="section-header">
+            <h2 class="section-title">Follow Our Journey</h2>
+            <p class="section-subtitle">See behind-the-scenes of our pottery process on Instagram @rearviewpottery</p>
+        </div>
+
+        <div class="instagram-grid" id="instagramGrid">
+            <!-- Instagram posts will be dynamically inserted here -->
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section" id="about">
+        <div class="section-header">
+            <h2 class="section-title">About Rearview</h2>
+            <p class="section-subtitle">Crafting unique pottery with passion and precision</p>
+        </div>
+
+        <div style="max-width: 800px; margin: 0 auto; text-align: center;">
+            <p style="margin-bottom: 1.5rem;">
+                Welcome to Rearview Pottery, where traditional craftsmanship meets contemporary design.
+                Each piece is thoughtfully created to bring beauty and function to your daily life.
+            </p>
+            <p style="margin-bottom: 1.5rem;">
+                Our work blends rustic, artistic elements with functional design, creating pottery
+                that's both beautiful to display and practical to use. From morning coffee in a handmade mug
+                to serving dinner on custom plates, we believe pottery should enhance every moment.
+            </p>
+            <p>
+                Every piece is made with care in our studio, using high-quality materials and time-honored
+                techniques. We're passionate about creating work that will be cherished for years to come.
+            </p>
+        </div>
+    </section>
+
+    <!-- Custom Order Section -->
+    <section class="section custom-order-section" id="custom-order">
+        <div class="section-header">
+            <h2 class="section-title">Custom Orders</h2>
+            <p class="section-subtitle">Have something specific in mind? Let's create it together</p>
+        </div>
+
+        <form class="order-form" id="customOrderForm">
+            <div class="form-group">
+                <label for="orderName" class="form-label">Name *</label>
+                <input type="text" id="orderName" class="form-input" required>
+            </div>
+
+            <div class="form-group">
+                <label for="orderEmail" class="form-label">Email *</label>
+                <input type="email" id="orderEmail" class="form-input" required>
+            </div>
+
+            <div class="form-group">
+                <label for="orderPhone" class="form-label">Phone</label>
+                <input type="tel" id="orderPhone" class="form-input">
+            </div>
+
+            <div class="form-group">
+                <label for="orderType" class="form-label">Type of Piece *</label>
+                <select id="orderType" class="form-select" required>
+                    <option value="">Select...</option>
+                    <option value="mug">Mug</option>
+                    <option value="bowl">Bowl</option>
+                    <option value="vase">Vase</option>
+                    <option value="plate">Plate/Platter</option>
+                    <option value="set">Set (multiple pieces)</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="orderDetails" class="form-label">Project Details *</label>
+                <textarea
+                    id="orderDetails"
+                    class="form-textarea"
+                    placeholder="Tell us about your vision - colors, size, style, quantity, etc."
+                    required
+                ></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="orderTimeline" class="form-label">Timeline</label>
+                <input
+                    type="text"
+                    id="orderTimeline"
+                    class="form-input"
+                    placeholder="When do you need this by?"
+                >
+            </div>
+
+            <button type="submit" class="submit-btn">Submit Inquiry</button>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" id="contact">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Rearview Pottery</h3>
+                <p>Handcrafted ceramic art for everyday beauty</p>
+                <div class="social-links">
+                    <a href="#" class="social-link" aria-label="Instagram">📷</a>
+                    <a href="#" class="social-link" aria-label="Facebook">👤</a>
+                    <a href="#" class="social-link" aria-label="Pinterest">📌</a>
                 </div>
             </div>
+
+            <div class="footer-section">
+                <h3>Shop</h3>
+                <ul class="footer-links">
+                    <li><a href="#shop">All Products</a></li>
+                    <li><a href="#shop">New Arrivals</a></li>
+                    <li><a href="#shop">Best Sellers</a></li>
+                    <li><a href="#custom-order">Custom Orders</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Information</h3>
+                <ul class="footer-links">
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#">Shipping & Returns</a></li>
+                    <li><a href="#">Care Instructions</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <ul class="footer-links">
+                    <li>Email: hello@rearviewpottery.com</li>
+                    <li>Phone: (555) 123-4567</li>
+                    <li>Hours: Mon-Fri 9am-6pm</li>
+                </ul>
+            </div>
         </div>
 
-        <div class="charts-section" id="chartsSection"></div>
-    </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Rearview Pottery. All rights reserved.</p>
+        </div>
+    </footer>
 
-    <div class="loading-overlay" id="loadingOverlay" style="display: none;">
-        <div class="spinner"></div>
-        <p>Processing...</p>
-    </div>
+    <!-- Cart Sidebar -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <aside class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <button class="cart-close" id="cartClose">✕</button>
+        </div>
+
+        <div class="cart-items" id="cartItems">
+            <!-- Cart items will be dynamically inserted here -->
+            <div class="cart-empty" id="cartEmpty">
+                <p>Your cart is empty</p>
+            </div>
+        </div>
+
+        <div class="cart-footer" id="cartFooter" style="display: none;">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotalAmount">$0.00</span>
+            </div>
+            <button class="checkout-btn" id="checkoutBtn">Proceed to Checkout</button>
+        </div>
+    </aside>
 
     <script src="app.js"></script>
 </body>

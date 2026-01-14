@@ -1,186 +1,235 @@
-# 📊 AI Chart Generator - Powered by Claude
+# Rearview Pottery - Handcrafted Ceramic Art
 
-A web application that lets you upload spreadsheets and generate beautiful, insightful charts using Claude AI. Simply upload your data, describe what you want to visualize, and Claude will analyze your data and create the perfect charts.
+A modern, sleek e-commerce website for Rearview Pottery, showcasing handcrafted ceramic pieces that blend rustic charm with contemporary artistry.
 
-## ✨ Features
+## Features
 
-- **Easy File Upload**: Support for CSV and Excel files (up to 10MB)
-- **AI-Powered Analysis**: Claude analyzes your data and suggests the best visualizations
-- **Natural Language Prompts**: Ask for charts in plain English (e.g., "Show me sales by region")
-- **Multiple Chart Types**: Bar charts, line charts, pie charts, doughnut charts, and scatter plots
-- **Data Preview**: See a sample of your uploaded data before creating charts
-- **Beautiful UI**: Modern, responsive design with smooth animations
-- **Real-time Generation**: Watch as Claude creates your charts instantly
+### E-Commerce
+- **Product Catalog** - Beautiful grid layout showcasing pottery pieces
+- **Shopping Cart** - Fully functional cart with add/remove/update quantity
+- **Product Filtering** - Filter by category (Mugs, Bowls, Vases, Plates, Decorative)
+- **Search** - Real-time search across products
+- **Sorting** - Sort by price, newest, or featured items
+- **Stripe Integration** - Ready for payment processing (placeholder implemented)
 
-## 🚀 Quick Start
+### Design
+- **Modern & Sleek** - Clean, minimalist design inspired by top pottery shops
+- **Custom Logo** - Unique "Rearview" logo with mirrored "rear" text
+- **Brand Colors** - Royal blue, silver, and white accent palette
+- **Responsive** - Fully mobile-friendly design
+- **Smooth Animations** - Fade-ins, hover effects, and transitions
+
+### Pages & Sections
+- **Hero Section** - Eye-catching landing with call-to-action buttons
+- **Shop Collection** - Main product grid with filtering and search
+- **Instagram Feed** - Showcase your pottery process and work
+- **About Section** - Tell your story and craft
+- **Custom Orders** - Form for customers to request custom pieces
+- **Footer** - Contact info, links, and social media
+
+## Quick Start
 
 ### Prerequisites
-
 - Node.js (v14 or higher)
 - npm or yarn
-- An Anthropic API key ([Get one here](https://console.anthropic.com/))
 
 ### Installation
 
-1. **Clone or download this repository**
-
-2. **Install dependencies**
+1. **Install dependencies**
    ```bash
    npm install
    ```
 
-3. **Set up your environment variables**
+2. **Set up environment variables** (optional)
    ```bash
    cp .env.example .env
    ```
 
-4. **Edit `.env` and add your Anthropic API key**
+   Add to `.env`:
    ```
-   ANTHROPIC_API_KEY=your_actual_api_key_here
    PORT=3000
+   STRIPE_SECRET_KEY=your_stripe_key_here
    ```
 
-5. **Start the server**
+3. **Start the server**
    ```bash
    npm start
    ```
 
-6. **Open your browser**
+   Or for development with auto-reload:
+   ```bash
+   npm run dev
+   ```
+
+4. **Open your browser**
    Navigate to `http://localhost:3000`
 
-## 📖 How to Use
-
-1. **Upload Your Spreadsheet**
-   - Click "Choose File" and select a CSV or Excel file
-   - The app will show a preview of your data
-
-2. **Ask Claude to Create Charts**
-   - Type what you want to visualize in natural language
-   - Examples:
-     - "Show me total sales by region"
-     - "Create a line chart of revenue over time"
-     - "Compare product categories with a pie chart"
-     - "Show the relationship between price and quantity"
-
-3. **View Your Charts**
-   - Claude will analyze your data and create appropriate charts
-   - Charts are interactive and can be viewed in detail
-
-## 💡 Example Prompts
-
-- "Show me the top 5 products by revenue"
-- "Create a trend chart for monthly sales"
-- "Compare sales across different regions"
-- "What's the distribution of customer age groups?"
-- "Show me the correlation between marketing spend and sales"
-
-## 🛠️ Development
-
-Run in development mode with auto-restart:
-
-```bash
-npm run dev
-```
-
-## 📁 Project Structure
+## Project Structure
 
 ```
 Status/
 ├── public/
-│   ├── index.html      # Main HTML file
-│   ├── style.css       # Styles
-│   └── app.js          # Frontend JavaScript
-├── uploads/            # Temporary file storage (auto-created)
-├── server.js           # Express backend server
-├── package.json        # Dependencies
-├── .env                # Environment variables (create this)
-└── README.md           # This file
+│   ├── index.html          # Main HTML file
+│   ├── style.css           # Complete design system
+│   ├── app.js              # Frontend JavaScript (cart, filters, etc.)
+│   └── logo.svg            # Rearview logo with mirrored text
+├── server.js               # Express backend
+├── package.json            # Dependencies
+├── .env.example            # Environment variables template
+└── README.md               # This file
 ```
 
-## 🔧 API Endpoints
+## Customization Guide
 
-### POST `/api/upload`
-Upload a spreadsheet file.
+### Adding Your Products
 
-**Request**: multipart/form-data with file
-**Response**:
-```json
-{
-  "success": true,
-  "sessionId": "1234567890",
-  "rowCount": 100,
-  "columns": ["Name", "Value", "Date"],
-  "preview": [...]
-}
-```
+Edit the `products` array in `public/app.js`:
 
-### POST `/api/chat`
-Generate charts based on a prompt.
-
-**Request**:
-```json
-{
-  "sessionId": "1234567890",
-  "prompt": "Show me sales by region"
-}
-```
-
-**Response**:
-```json
-{
-  "explanation": "I've created a bar chart...",
-  "charts": [
+```javascript
+const products = [
     {
-      "type": "bar",
-      "title": "Sales by Region",
-      "data": {...},
-      "description": "..."
-    }
+        id: 1,
+        name: "Your Product Name",
+        category: "mugs|bowls|vases|plates|decorative",
+        price: 32,
+        image: "https://your-image-url.com/image.jpg",
+        description: "Product description",
+        badge: "new", // optional: "new" or "sold-out"
+        featured: true // optional: show in featured section
+    },
+    // ... more products
+];
+```
+
+### Updating Brand Colors
+
+Edit CSS variables in `public/style.css`:
+
+```css
+:root {
+  --royal-blue: #1e3a8a;
+  --silver: #94a3b8;
+  /* ... customize more colors */
+}
+```
+
+### Adding Instagram Feed
+
+Replace placeholder images in `public/app.js`:
+
+```javascript
+const instagramPosts = [
+    { id: 1, image: "https://your-instagram-image.jpg" },
+    // ... more posts
+];
+```
+
+### Setting Up Stripe
+
+1. Get your Stripe API keys from [stripe.com](https://stripe.com)
+2. Add to `.env`:
+   ```
+   STRIPE_SECRET_KEY=sk_test_...
+   ```
+3. Uncomment Stripe code in `server.js` (line 88)
+4. Update frontend checkout handling in `public/app.js`
+
+## Features Roadmap
+
+### Current (v1.0)
+- ✅ Product catalog with filtering and search
+- ✅ Shopping cart functionality
+- ✅ Custom order inquiry form
+- ✅ Responsive design
+- ✅ Instagram feed placeholder
+- ✅ Stripe integration structure
+
+### Coming Soon
+- 🔄 Full Stripe payment integration
+- 🔄 Product detail pages with image galleries
+- 🔄 Email notifications for orders
+- 🔄 Admin panel for product management
+- 🔄 Customer accounts and order history
+- 🔄 Real Instagram API integration
+- 🔄 Product inventory management
+- 🔄 Shipping calculator
+
+## API Endpoints
+
+### POST `/api/custom-order`
+Submit a custom order inquiry
+
+**Request:**
+```json
+{
+  "name": "John Doe",
+  "email": "john@example.com",
+  "phone": "555-1234",
+  "type": "mug",
+  "details": "Description of custom piece",
+  "timeline": "2 weeks"
+}
+```
+
+### POST `/api/create-checkout-session`
+Create Stripe checkout session (placeholder)
+
+**Request:**
+```json
+{
+  "cartItems": [
+    { "id": 1, "name": "Mug", "price": 32, "quantity": 2 }
   ]
 }
 ```
 
-## 🎨 Supported Chart Types
+### GET `/api/health`
+Health check endpoint
 
-- **Bar Chart**: Best for comparing categories
-- **Line Chart**: Perfect for trends over time
-- **Pie Chart**: Shows proportions of a whole
-- **Doughnut Chart**: Similar to pie charts with a hole in the center
-- **Scatter Plot**: Displays relationships between two variables
+## Design System
 
-## 🔒 Security Notes
+### Typography
+- **Headings:** Jost (modern, clean)
+- **Body:** Inter (highly readable)
 
-- Files are temporarily stored and deleted after processing
-- Data is kept in memory only for the session
-- Use environment variables for sensitive configuration
-- In production, consider adding authentication and rate limiting
+### Color Palette
+- **Royal Blue:** `#1e3a8a` - Primary brand color
+- **Silver:** `#94a3b8` - Secondary accents
+- **White:** `#ffffff` - Clean backgrounds
+- **Clay Accents:** `#c08552` - Warm pottery tones
 
-## 🐛 Troubleshooting
+### Spacing System
+- xs: 0.5rem
+- sm: 1rem
+- md: 1.5rem
+- lg: 2.5rem
+- xl: 4rem
+- 2xl: 6rem
 
-**"Failed to process file"**
-- Check that your file is a valid CSV or Excel format
-- Ensure file size is under 10MB
-- Verify that the file has headers in the first row
+## Browser Support
 
-**"Invalid session ID"**
-- Try uploading the file again
-- Clear your browser cache
+- Chrome (latest)
+- Firefox (latest)
+- Safari (latest)
+- Edge (latest)
+- Mobile browsers (iOS Safari, Chrome Mobile)
 
-**Charts not appearing**
-- Check the browser console for errors
-- Ensure your ANTHROPIC_API_KEY is valid
-- Try a simpler prompt
+## Contributing
 
-## 📝 License
+This is a custom pottery shop website. For improvements or bug fixes, please contact the development team.
 
-MIT
+## License
 
-## 🤝 Contributing
+MIT License - See LICENSE file for details
 
-Contributions are welcome! Feel free to submit issues or pull requests.
+## Contact
 
-## 🙏 Acknowledgments
+- **Email:** hello@rearviewpottery.com
+- **Phone:** (555) 123-4567
+- **Hours:** Mon-Fri 9am-6pm
 
-- Powered by [Claude AI](https://www.anthropic.com/)
-- Charts rendered with [Chart.js](https://www.chartjs.org/)
-- Built with Express.js and vanilla JavaScript
+---
+
+**Built with ❤️ for Rearview Pottery**
+
+Handcrafted ceramic art for everyday beauty.
